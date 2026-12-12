@@ -1,31 +1,57 @@
 # Aurora Inspired for agentop
 
-A standalone schema-1 theme with light and dark appearances. It adapts Aurora UI’s indigo selections, rounded controls, and layered surfaces to the agentop workspace. Indigo halos pick out menus and violet halos lift dialogs. The package uses agentop’s bundled fonts.
+Light and dark themes adapted from the look of Aurora UI, with agentop's bundled fonts. There are two editions. Each is one JSON file.
 
-| Dark workspace | Light workspace |
-| --- | --- |
-| ![Dark workspace with sidebar, session tabs and terminal](screenshots/desktop-dark-workspace.png) | ![Light workspace with sidebar, session tabs and terminal](screenshots/desktop-light-workspace.png) |
+![Aurora Inspired Effects, dark: gradient wash and violet halo around Settings](screenshots/effects-desktop-dark-settings-glow.png)
 
-[Dark Settings and theme menu](screenshots/desktop-dark-theme-selector.png) · [Light Settings and theme menu](screenshots/desktop-light-theme-selector.png) · [Dark phone preview](screenshots/phone-dark-workspace.png) · [Light phone preview](screenshots/phone-light-workspace.png)
+## Which file to import
 
-## Install and update
+| File | Theme name | Use it when | What you get |
+| --- | --- | --- | --- |
+| [aurora-inspired-effects.json](aurora-inspired-effects.json) | Aurora Inspired Effects (`aurora-inspired-effects`, schema 2) | Your viewer is build `7004029` or later of the local `theme-effects` candidate | Gradient tab accent, focus glow, gentle busy pulse, aurora gradient behind dialogs and drawers, strong halos |
+| [aurora-inspired.json](aurora-inspired.json) | Aurora Inspired (`aurora-inspired`, schema 1) | Any older viewer | Static colors, rounded shapes and soft indigo/violet shadows |
 
-1. Save [aurora-inspired.json](aurora-inspired.json) as a local file. If viewing the repository through a Git host, download the raw JSON.
-2. In the agentop viewer, open **Settings → Import theme…**, select the file, and press **Confirm** within 15 seconds to keep the preview.
-3. Use **Appearance** to choose Light, Dark, or Same as this device. Use **Theme** to return to an already installed theme.
+**Required viewer for the effects edition.** It needs a viewer built from the local `theme-effects` candidate at commit `7004029` or later (tested at `94cf519`). The live `f77453c` service does not include it and rejects schema 2 with a "newer agentop" message. If you open an older viewer at the same address while the effects edition is selected, it falls back to Default; the installed file stays available for export and can be selected again after upgrading.
 
-A separate repository can hold and version the file. The viewer imports it from disk and stores it in the current browser origin. It has no Git or URL loader, registry, or automatic updates.
+The two editions have different IDs, so both can be installed side by side.
 
-For a new revision, save the updated file and import it again. Keep the ID `aurora-inspired`. If the bytes changed, select **Apply and review**, then **Confirm**. An identical file leaves the installed copy in place. Repeat the import for each browser and viewer origin that should use the theme.
+## Previews (effects edition)
+
+| | Dark | Light |
+| --- | --- | --- |
+| Workspace: gradient tab, focused Select, busy halo | [desktop](screenshots/effects-desktop-dark-workspace.png), [narrow](screenshots/effects-narrow-dark-workspace.png) | [desktop](screenshots/effects-desktop-light-workspace.png), [narrow](screenshots/effects-narrow-light-workspace.png) |
+| Settings: aurora backdrop and dialog halo | [desktop](screenshots/effects-desktop-dark-settings-glow.png), [narrow](screenshots/effects-narrow-dark-settings-glow.png) | [desktop](screenshots/effects-desktop-light-settings-glow.png), [narrow](screenshots/effects-narrow-light-settings-glow.png) |
+| Open theme menu | [desktop](screenshots/effects-desktop-dark-theme-menu.png), [narrow](screenshots/effects-narrow-dark-theme-menu.png) | [desktop](screenshots/effects-desktop-light-theme-menu.png), [narrow](screenshots/effects-narrow-light-theme-menu.png) |
+| Sidebar drawer on a narrow screen | [narrow](screenshots/effects-narrow-dark-sidebar.png) | [narrow](screenshots/effects-narrow-light-sidebar.png) |
+
+The small effects, enlarged four times:
+
+![Tab gradient, focused Select glow and busy halo at 4x](screenshots/effects-detail-4x.png)
+
+The pulse is motion, which a still cannot show. [GIF](screenshots/effects-pulse.gif) / [MP4](screenshots/effects-pulse.mp4) / [five frames at 0, 1.2, 2.4, 3.6 and 4.8 s](screenshots/effects-pulse-sequence.png). The clip is one 4.8 s cycle assembled from browser captures taken every 100 ms of the animation's own timeline, enlarged; it is not a screen recording. The GIF repeats, the app plays the cycle once each time the composer starts checking or clearing.
+
+![Busy halo pulse](screenshots/effects-pulse.gif)
+
+The schema-1 edition's previews are the `desktop-*` and `phone-*` files in [screenshots/](screenshots/), for example [dark](screenshots/desktop-dark-workspace.png) and [light](screenshots/desktop-light-workspace.png).
+
+## Import and reimport
+
+1. Save the chosen JSON file locally. From a Git host, download the raw file.
+2. In the viewer, open **Settings → Import theme…**, select the file, and press **Confirm** within 15 seconds.
+3. Use **Appearance** to choose Light, Dark, or Same as this device. Use **Theme** to switch between installed themes.
+
+To update, import the newer file with the same ID, choose **Apply and review**, then **Confirm**. An identical file changes nothing.
+
+The viewer does not fetch from this repository or from any URL, and there are no automatic updates. It reads the file you pick and stores it in that browser for that viewer address. Repeat the import for each browser and address.
 
 ## Remove or recover
 
-In **Settings**, select **Default** in the Theme picker to keep Aurora Inspired installed. To uninstall, use the theme’s **Remove** button and confirm. If you need to open the viewer with Default first, add `?theme=default` to its address (or `&theme=default` when the URL already has a query), before any `#` fragment. That visit leaves the saved theme choice in place.
+In **Settings**, select **Default** in the Theme picker to keep the Aurora edition installed. To uninstall, use the theme’s **Remove** button and confirm. If you need to open the viewer with Default first, add `?theme=default` to its address (or `&theme=default` when the URL already has a query), before any `#` fragment. That visit leaves the saved theme choice in place.
 
-## Source and license
+## Source, attribution and license
 
-Inspired by the [Aurora UI component catalog](https://auroraui.vercel.app/components), particularly its sidebar, Preview/Code switch, inputs, dropdowns, dialogs, and animated button examples. This is an independent interpretation. The import file contains original token choices and uses zero embedded assets. The preview images show agentop running with sample sessions.
+Inspired by the [Aurora UI component catalog](https://auroraui.vercel.app/components). This is an independent interpretation, not an Aurora UI product and not affiliated with it. No Aurora UI code, fonts, artwork or URLs are included. The colors are choices informed by observing the catalog, and the effects are agentop's own bounded versions, so they do not reproduce the reference's animations (see [EFFECTS.md](EFFECTS.md)). The reference was observed once, on 2026-12-12; the site may have changed since.
 
-Schema 1 supports static colored shadows and built-in motion presets. Here, the lively preset changes existing transition timing and respects reduced motion. The Aurora UI examples also use animated glows, active-state pulse, and gradients. Those effects need renderer support for the relevant states and surfaces. See [effect notes](EFFECTS.md) for the intended follow-up.
+The effects edition embeds one image, a gradient drawn by [tools/build_effects_theme.py](tools/build_effects_theme.py), which also rebuilds that file from the schema-1 edition. The schema-1 edition embeds no assets.
 
-[MIT license](LICENSE) covers the authored theme data and documentation. Rights in Aurora UI, agentop, and their bundled assets remain with their respective holders.
+[MIT license](LICENSE) covers the authored theme data, script and documentation. Rights in Aurora UI, agentop, and their bundled assets remain with their respective holders.
