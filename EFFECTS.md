@@ -2,7 +2,7 @@
 
 ## Delivered by the effects edition
 
-`aurora-inspired-effects.json` needs viewer build `7004029` or later.
+The effects edition needs a viewer built from agentop main at [`7004029`](https://github.com/lulurun/agentop/commit/7004029) or a descendant. The deployed viewer was verified at [`6005b19`](https://github.com/lulurun/agentop/commit/6005b19d64960c0aa92883a493981c156155120f). Save the [raw effects JSON](https://raw.githubusercontent.com/lulurun/agentop-theme-aurora/main/aurora-inspired-effects.json), then open **Settings → Import theme…**, choose the file and press **Confirm** within 15 seconds. Use **Appearance** to switch between Dark and Light.
 
 | Reference cue | Delivered | Remaining gap |
 | --- | --- | --- |

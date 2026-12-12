@@ -8,10 +8,10 @@ Light and dark themes adapted from the look of Aurora UI, with agentop's bundled
 
 | File | Theme name | Use it when | What you get |
 | --- | --- | --- | --- |
-| [aurora-inspired-effects.json](aurora-inspired-effects.json) | Aurora Inspired Effects (`aurora-inspired-effects`, schema 2) | Your viewer is build `7004029` or later of the local `theme-effects` candidate | Gradient tab accent, focus glow, gentle busy pulse, aurora gradient behind dialogs and drawers, strong halos |
-| [aurora-inspired.json](aurora-inspired.json) | Aurora Inspired (`aurora-inspired`, schema 1) | Any older viewer | Static colors, rounded shapes and soft indigo/violet shadows |
+| [aurora-inspired-effects.json](aurora-inspired-effects.json) | Aurora Inspired Effects (`aurora-inspired-effects`, schema 2) | Your viewer was built from agentop main at [`7004029`](https://github.com/lulurun/agentop/commit/7004029) or a descendant | Gradient tab accent, focus glow, gentle busy pulse, aurora gradient behind dialogs and drawers, strong halos |
+| [aurora-inspired.json](aurora-inspired.json) | Aurora Inspired (`aurora-inspired`, schema 1) | Any viewer with theme import | Static colors, rounded shapes and soft indigo/violet shadows |
 
-**Required viewer for the effects edition.** It needs a viewer built from the local `theme-effects` candidate at commit `7004029` or later (tested at `94cf519`). The live `f77453c` service does not include it and rejects schema 2 with a "newer agentop" message. If you open an older viewer at the same address while the effects edition is selected, it falls back to Default; the installed file stays available for export and can be selected again after upgrading.
+**Required viewer for the effects edition.** [agentop main](https://github.com/lulurun/agentop/tree/main) supports schema 2 starting at [`7004029`](https://github.com/lulurun/agentop/commit/7004029). The deployed viewer was verified at [`6005b19`](https://github.com/lulurun/agentop/commit/6005b19d64960c0aa92883a493981c156155120f). Use the schema-1 edition if your viewer asks for a newer agentop. If you open an older viewer at the same address while the effects edition is selected, it falls back to Default; the installed file stays available for export and can be selected again after upgrading.
 
 The two editions have different IDs, so both can be installed side by side.
 
@@ -36,7 +36,7 @@ The schema-1 edition's previews are the `desktop-*` and `phone-*` files in [scre
 
 ## Import and reimport
 
-1. Save the chosen JSON file locally. From a Git host, download the raw file.
+1. Save the raw [effects JSON](https://raw.githubusercontent.com/lulurun/agentop-theme-aurora/main/aurora-inspired-effects.json) or [schema-1 JSON](https://raw.githubusercontent.com/lulurun/agentop-theme-aurora/main/aurora-inspired.json) to your device.
 2. In the viewer, open **Settings → Import theme…**, select the file, and press **Confirm** within 15 seconds.
 3. Use **Appearance** to choose Light, Dark, or Same as this device. Use **Theme** to switch between installed themes.
 
